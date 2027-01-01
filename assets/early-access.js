@@ -6,7 +6,7 @@
  let opened=false,busy=false;
  function message(text){status.textContent=text;}
  async function request(method,payload){
-  const response=await fetch(endpoint,{method,credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(12000),...(method==="POST"?{headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}:{})});
+  const response=await fetch(endpoint,{method,credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(method==="POST"?40000:12000),...(method==="POST"?{headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}:{})});
   const result=await response.json();return {ok:response.ok,status:result.status};
  }
  form.addEventListener("submit",async event=>{
@@ -17,7 +17,7 @@
   busy=true;fields.disabled=true;message("Submitting your interest…");
   try{
    const result=await request("POST",payload);
-   if(result.ok&&result.status==="accepted"){form.reset();message("Thank you for your interest in eachpace. Your request was received.");}
+   if(result.ok&&result.status==="accepted"){form.reset();message("Thank you for your interest in eachpace. Your request was received. If a confirmation email is available, check your inbox to verify your address. If you need help, contact hello@eachpace.com.");}
    else if(result.status==="closed"){opened=false;message("Early-access registration is currently closed.");}
    else if(result.status==="limited"){message("Registration is temporarily busy. Please try again later.");}
    else if(result.status==="invalid"){message("Please check your information and consent, then try again.");}
