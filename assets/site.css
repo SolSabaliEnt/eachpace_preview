@@ -3,3 +3,6 @@
 
 /* Consistent outline interface icons; journey avatars and milestone emoji are intentional. */
 .interface-icon{color:var(--eachpace-purple);flex:0 0 auto;vertical-align:middle}.mini div{display:flex;align-items:center;gap:10px;min-height:49px}.mini .interface-icon{width:19px;height:19px}.roles article>.role-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--eachpace-lavender)}.status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:2px}.trail span{display:grid;place-items:center;width:54px;height:54px;padding:0;flex:none;line-height:1}.avatar{display:grid;place-items:center;min-width:72px;min-height:72px;line-height:1;flex:none}@media(max-width:360px){.journey{gap:10px;padding:14px}.avatar{min-width:54px;min-height:54px;font-size:36px}.trail span{width:46px;height:46px}}
+
+/* Keep submission results next to the action, including on narrow screens. */
+#early-access-form .cta{width:100%;margin-top:16px}#registration-feedback{margin:12px 0 0;scroll-margin:16px;overflow-wrap:anywhere}#registration-feedback:empty{margin:0;padding:0}
